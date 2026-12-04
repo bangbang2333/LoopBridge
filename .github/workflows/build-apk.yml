@@ -11,9 +11,6 @@ on:
         options:
           - release
           - debug
-  push:
-    branches:
-      - main
 
 jobs:
   build:
@@ -32,7 +29,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Prepare signing config for release build
-        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.build_type == 'release') || github.event_name != 'workflow_dispatch' }}
+        if: ${{ inputs.build_type == 'release' }}
         env:
           SECRET_STORE_B64: ${{ secrets.RELEASE_STORE_BASE64 }}
           SECRET_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
@@ -65,11 +62,11 @@ jobs:
           fi
 
       - name: Build Release APK
-        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.build_type == 'release') || github.event_name != 'workflow_dispatch' }}
+        if: ${{ inputs.build_type == 'release' }}
         run: ./gradlew :app:assembleRelease
 
       - name: Build Debug APK
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_type == 'debug' }}
+        if: ${{ inputs.build_type == 'debug' }}
         run: ./gradlew :app:assembleDebug
 
       - name: Upload APK artifact
