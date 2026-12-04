@@ -2,15 +2,6 @@ name: Build APK
 
 on:
   workflow_dispatch:
-    inputs:
-      build_type:
-        description: "选择打包类型（release 体积更小；未配置签名 Secrets 时会自动生成临时签名以便直接安装）"
-        required: true
-        default: "release"
-        type: choice
-        options:
-          - release
-          - debug
 
 jobs:
   build:
@@ -28,8 +19,7 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Prepare signing config for release build
-        if: ${{ inputs.build_type == 'release' }}
+      - name: Prepare signing config
         env:
           SECRET_STORE_B64: ${{ secrets.RELEASE_STORE_BASE64 }}
           SECRET_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
@@ -43,7 +33,6 @@ jobs:
             echo "RELEASE_STORE_PASSWORD=$SECRET_STORE_PASSWORD" >> "$GITHUB_ENV"
             echo "RELEASE_KEY_ALIAS=$SECRET_KEY_ALIAS" >> "$GITHUB_ENV"
             echo "RELEASE_KEY_PASSWORD=$SECRET_KEY_PASSWORD" >> "$GITHUB_ENV"
-            echo "Using custom signing keystore from repository secrets."
           else
             keytool -genkeypair -v \
               -keystore "$KEYSTORE_PATH" \
@@ -58,20 +47,14 @@ jobs:
             echo "RELEASE_STORE_PASSWORD=loopbridge" >> "$GITHUB_ENV"
             echo "RELEASE_KEY_ALIAS=loopbridge" >> "$GITHUB_ENV"
             echo "RELEASE_KEY_PASSWORD=loopbridge" >> "$GITHUB_ENV"
-            echo "No signing secrets configured; generated a temporary keystore so the APK can be installed directly."
           fi
 
-      - name: Build Release APK
-        if: ${{ inputs.build_type == 'release' }}
+      - name: Build APK
         run: ./gradlew :app:assembleRelease
-
-      - name: Build Debug APK
-        if: ${{ inputs.build_type == 'debug' }}
-        run: ./gradlew :app:assembleDebug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: LoopBridge-${{ inputs.build_type || 'release' }}-APK
+          name: LoopBridge-APK
           path: app/build/outputs/apk/loopbridge/*.apk
           if-no-files-found: error

@@ -258,6 +258,10 @@ object AapsBroadcastSender {
     private const val STATE_LAST_STATUS = "aaps.last_status"
     private const val STATE_LAST_STATUS_AT = "aaps.last_status_at"
     private const val TARGET_AAPS_PACKAGE = "info.nightscout.androidaps"
+    private val TARGET_AAPS_PACKAGES = listOf(
+        TARGET_AAPS_PACKAGE,
+        "info.nightscout.goldenaaps"
+    )
     private const val TARGET_AAPS_RECEIVER_CLASS = "app.aaps.receivers.DataReceiver"
     private const val MAX_DATA_AGE_MILLIS = 10 * 60 * 1_000L
     private const val MAX_FUTURE_SKEW_MILLIS = 2 * 60 * 1_000L
@@ -463,30 +467,33 @@ object AapsBroadcastSender {
             return AapsDispatchResult.SKIPPED_INVALID
         }
 
-        val targetComponent = ComponentName(TARGET_AAPS_PACKAGE, TARGET_AAPS_RECEIVER_CLASS)
-        val receiverInfo = runCatching {
-            context.packageManager.getReceiverInfo(targetComponent, 0)
-        }.getOrElse { error ->
+        val resolvedTargets = TARGET_AAPS_PACKAGES.mapNotNull { pkg ->
+            val component = ComponentName(pkg, TARGET_AAPS_RECEIVER_CLASS)
+            val info = runCatching { context.packageManager.getReceiverInfo(component, 0) }.getOrNull()
+                ?: return@mapNotNull null
+            component to info
+        }
+        if (resolvedTargets.isEmpty()) {
             BridgeEventStore.recordDetailed(
                 context, "aaps", "receiver_preflight", "UNAVAILABLE",
                 "AAPS 接收器不可用，广播未提交",
                 payload.diagnosticDetails(glucose) + mapOf(
-                    "targetComponent" to targetComponent.flattenToShortString(),
-                    "errorType" to error.javaClass.simpleName,
-                    "message" to error.message
+                    "targetComponent" to ComponentName(TARGET_AAPS_PACKAGE, TARGET_AAPS_RECEIVER_CLASS).flattenToShortString()
                 )
             )
             saveStatus(context, "AAPS 广播未发送：接收器不可用")
             return AapsDispatchResult.RETRYABLE_FAILURE
         }
-        if (!receiverInfo.enabled || !receiverInfo.applicationInfo.enabled) {
+        val activeTargets = resolvedTargets.filter { (_, info) -> info.enabled && info.applicationInfo.enabled }
+        if (activeTargets.isEmpty()) {
+            val (firstComponent, firstInfo) = resolvedTargets.first()
             BridgeEventStore.recordDetailed(
                 context, "aaps", "receiver_preflight", "DISABLED",
                 "AAPS 接收器或应用已停用，广播未提交",
                 payload.diagnosticDetails(glucose) + mapOf(
-                    "receiverEnabled" to receiverInfo.enabled,
-                    "applicationEnabled" to receiverInfo.applicationInfo.enabled,
-                    "targetComponent" to targetComponent.flattenToShortString()
+                    "receiverEnabled" to firstInfo.enabled,
+                    "applicationEnabled" to firstInfo.applicationInfo.enabled,
+                    "targetComponent" to firstComponent.flattenToShortString()
                 )
             )
             saveStatus(context, "AAPS 广播未发送：接收器已停用")
@@ -506,11 +513,6 @@ object AapsBroadcastSender {
                 previouslySubmittedActions += action
                 continue
             }
-            val targetIntent = Intent(action)
-                .setComponent(targetComponent)
-                .addFlags(Intent.FLAG_RECEIVER_FOREGROUND or Intent.FLAG_INCLUDE_STOPPED_PACKAGES)
-                .putExtra("collection", "entries")
-                .putExtra("data", payload.entriesJson)
             sourceContinuityFailureLocked(
                 context = context,
                 payloadSourcePackage = glucose.sourcePackage,
@@ -519,28 +521,35 @@ object AapsBroadcastSender {
                 submittedActionCount = submittedActions.size,
                 previouslySubmittedActionCount = previouslySubmittedActions.size
             )?.let { return it }
-            try {
-                context.sendBroadcast(targetIntent)
-                submittedActions += action
-            } catch (error: Exception) {
-                Log.e(TAG, "AAPS broadcast dispatch failed: ${error.javaClass.simpleName}")
-                saveStatus(context, "AAPS 广播发送异常：${error.javaClass.simpleName}")
-                BridgeEventStore.recordDetailed(
-                    context, "aaps", "dispatch_broadcast", "FAILED",
-                    "AAPS 广播分发异常：${error.javaClass.simpleName}",
-                    payload.diagnosticDetails(glucose) + mapOf(
-                        "submittedActions" to submittedActions,
-                        "previouslySubmittedActions" to previouslySubmittedActions,
-                        "failedAction" to action,
-                        "targetComponent" to targetComponent.flattenToShortString(),
-                        "receiverEnabled" to receiverInfo.enabled,
-                        "receiverExported" to receiverInfo.exported,
-                        "errorType" to error.javaClass.simpleName,
-                        "message" to error.message
+            for ((targetComponent, receiverInfo) in activeTargets) {
+                val targetIntent = Intent(action)
+                    .setComponent(targetComponent)
+                    .addFlags(Intent.FLAG_RECEIVER_FOREGROUND or Intent.FLAG_INCLUDE_STOPPED_PACKAGES)
+                    .putExtra("collection", "entries")
+                    .putExtra("data", payload.entriesJson)
+                try {
+                    context.sendBroadcast(targetIntent)
+                } catch (error: Exception) {
+                    Log.e(TAG, "AAPS broadcast dispatch failed: ${error.javaClass.simpleName}")
+                    saveStatus(context, "AAPS 广播发送异常：${error.javaClass.simpleName}")
+                    BridgeEventStore.recordDetailed(
+                        context, "aaps", "dispatch_broadcast", "FAILED",
+                        "AAPS 广播分发异常：${error.javaClass.simpleName}",
+                        payload.diagnosticDetails(glucose) + mapOf(
+                            "submittedActions" to submittedActions,
+                            "previouslySubmittedActions" to previouslySubmittedActions,
+                            "failedAction" to action,
+                            "targetComponent" to targetComponent.flattenToShortString(),
+                            "receiverEnabled" to receiverInfo.enabled,
+                            "receiverExported" to receiverInfo.exported,
+                            "errorType" to error.javaClass.simpleName,
+                            "message" to error.message
+                        )
                     )
-                )
-                return AapsDispatchResult.RETRYABLE_FAILURE
+                    return AapsDispatchResult.RETRYABLE_FAILURE
+                }
             }
+            submittedActions += action
             val actionStateKey = AapsPerSourceDedupPolicy.actionStateKey(
                 glucose.sourcePackage,
                 action
@@ -649,6 +658,7 @@ object AapsBroadcastSender {
                 "已提交 AAPS 兼容广播（Android 系统分发）：${payload.summary}",
                 recordEvent = false
             )
+            val (primaryComponent, primaryReceiverInfo) = activeTargets.first()
             BridgeEventStore.recordDetailedThrottled(
                 context = context,
                 category = "aaps",
@@ -660,10 +670,10 @@ object AapsBroadcastSender {
                     "actions" to AapsDispatchContract.COMPATIBLE_ACTIONS.joinToString(","),
                     "submittedNowCount" to submittedActions.size,
                     "resumedPreviouslySubmittedCount" to previouslySubmittedActions.size,
-                    "targetPackage" to TARGET_AAPS_PACKAGE,
-                    "targetComponent" to targetComponent.flattenToShortString(),
-                    "receiverEnabled" to receiverInfo.enabled,
-                    "receiverExported" to receiverInfo.exported,
+                    "targetPackage" to activeTargets.joinToString(",") { it.first.packageName },
+                    "targetComponent" to primaryComponent.flattenToShortString(),
+                    "receiverEnabled" to primaryReceiverInfo.enabled,
+                    "receiverExported" to primaryReceiverInfo.exported,
                     "submissionSemantics" to "SUBMITTED_TO_ANDROID_NOT_AAPS_STORAGE_ACK"
                 ),
                 minIntervalMillis = HEALTHY_DISPATCH_SAMPLE_INTERVAL_MILLIS

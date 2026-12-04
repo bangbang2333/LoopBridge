@@ -49,6 +49,7 @@
         <package android:name="com.wondfohealth.cgm" />
         <package android:name="com.microtech.aidexx.bw" />
         <package android:name="info.nightscout.androidaps" />
+        <package android:name="info.nightscout.goldenaaps" />
     </queries>
 
     <application
