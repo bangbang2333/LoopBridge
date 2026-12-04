@@ -1,0 +1,80 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: "选择打包类型（release 体积更小；未配置签名 Secrets 时会自动生成临时签名以便直接安装）"
+        required: true
+        default: "release"
+        type: choice
+        options:
+          - release
+          - debug
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Prepare signing config for release build
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.build_type == 'release') || github.event_name != 'workflow_dispatch' }}
+        env:
+          SECRET_STORE_B64: ${{ secrets.RELEASE_STORE_BASE64 }}
+          SECRET_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          SECRET_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          SECRET_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          KEYSTORE_PATH="${RUNNER_TEMP}/loopbridge-release.jks"
+          if [ -n "$SECRET_STORE_B64" ] && [ -n "$SECRET_STORE_PASSWORD" ] && [ -n "$SECRET_KEY_ALIAS" ] && [ -n "$SECRET_KEY_PASSWORD" ]; then
+            echo "$SECRET_STORE_B64" | base64 -d > "$KEYSTORE_PATH"
+            echo "RELEASE_STORE_FILE=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+            echo "RELEASE_STORE_PASSWORD=$SECRET_STORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "RELEASE_KEY_ALIAS=$SECRET_KEY_ALIAS" >> "$GITHUB_ENV"
+            echo "RELEASE_KEY_PASSWORD=$SECRET_KEY_PASSWORD" >> "$GITHUB_ENV"
+            echo "Using custom signing keystore from repository secrets."
+          else
+            keytool -genkeypair -v \
+              -keystore "$KEYSTORE_PATH" \
+              -storepass "loopbridge" \
+              -keypass "loopbridge" \
+              -alias "loopbridge" \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=LoopBridge Community, OU=OpenSource, O=LoopBridge, C=CN"
+            echo "RELEASE_STORE_FILE=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+            echo "RELEASE_STORE_PASSWORD=loopbridge" >> "$GITHUB_ENV"
+            echo "RELEASE_KEY_ALIAS=loopbridge" >> "$GITHUB_ENV"
+            echo "RELEASE_KEY_PASSWORD=loopbridge" >> "$GITHUB_ENV"
+            echo "No signing secrets configured; generated a temporary keystore so the APK can be installed directly."
+          fi
+
+      - name: Build Release APK
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.build_type == 'release') || github.event_name != 'workflow_dispatch' }}
+        run: ./gradlew :app:assembleRelease
+
+      - name: Build Debug APK
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_type == 'debug' }}
+        run: ./gradlew :app:assembleDebug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LoopBridge-${{ inputs.build_type || 'release' }}-APK
+          path: app/build/outputs/apk/loopbridge/*.apk
+          if-no-files-found: error
