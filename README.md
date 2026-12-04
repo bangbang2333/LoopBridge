@@ -46,7 +46,7 @@
 1. 点击本页面右上角的 **Fork**，把仓库复刻到你自己的 GitHub 账号下。
 2. 打开你自己 Fork 后的仓库，点击顶部菜单的 **Actions**（如果提示启用 Workflows，点击绿色按钮启用）。
 3. 在左侧选择 **Build APK**，点击右侧的 **Run workflow** 按钮开始云端打包（一般需要 2～3 分钟）。
-4. 打包完成后，点进这条运行记录，在页面底部的 **Artifacts** 区域下载 `LoopBridge-release-APK`，解压后即可得到 `.apk` 安装到手机。
+4. 打包完成后，点进这条运行记录，在页面底部的 **Artifacts** 区域下载 `LoopBridge-APK`，解压后即可得到 `.apk` 安装到手机。
 
 > **关于覆盖升级的小提示**：未配置签名时，每次云端打包会自动生成一个临时签名，因此以后重新打包时可能需要先卸载旧版再安装。如果你希望以后每次更新都能直接覆盖安装（保留历史血糖与设置），可以在你 Fork 仓库的 **Settings → Secrets and variables → Actions** 中添加以下 4 个 Secrets（使用你自己的 keystore）：
 > - `RELEASE_STORE_BASE64`（将 `.jks` 文件做 Base64 编码后的文本）
