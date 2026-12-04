@@ -1,0 +1,2410 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/page_bg"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:id="@+id/mainContentContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ImageView
+            android:id="@+id/homeBackgroundImage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:alpha="1.0"
+            android:scaleType="centerCrop"
+            android:visibility="gone" />
+
+        <ScrollView
+            android:id="@+id/homePage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="20dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="32dp">
+
+                <TextView
+                    android:id="@+id/homeTitleText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="20dp"
+                    android:fontFamily="@font/manrope_semibold"
+                    android:text="血糖"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="28sp"
+                    android:letterSpacing="-0.02" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/glucoseCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="28dp"
+                    app:cardElevation="6dp"
+                    app:cardBackgroundColor="@color/surface"
+                    app:strokeColor="@color/home_card_border"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <FrameLayout
+                            android:id="@+id/glucoseSummaryArea"
+                            android:layout_width="match_parent"
+                            android:layout_height="220dp"
+                            android:paddingStart="20dp"
+                            android:paddingTop="16dp"
+                            android:paddingEnd="20dp"
+                            android:paddingBottom="0dp">
+
+                            <View
+                                android:id="@+id/decorCircle"
+                                android:layout_width="224dp"
+                                android:layout_height="224dp"
+                                android:layout_gravity="top|end"
+                                android:layout_marginTop="-80dp"
+                                android:layout_marginEnd="-48dp"
+                                android:background="@drawable/bg_decor_circle" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:orientation="vertical">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:id="@+id/sourceNameText"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:ellipsize="end"
+                                        android:fontFamily="@font/manrope_medium"
+                                        android:maxLines="1"
+                                        android:textSize="13sp" />
+
+                                    <TextView
+                                        android:id="@+id/glucoseTimeText"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:background="@drawable/bg_time_capsule"
+                                        android:fontFamily="@font/dm_mono_medium"
+                                        android:gravity="center"
+                                        android:paddingStart="10dp"
+                                        android:paddingTop="4dp"
+                                        android:paddingEnd="10dp"
+                                        android:paddingBottom="4dp"
+                                        android:textSize="11sp"
+                                        android:letterSpacing="0.02" />
+                                </LinearLayout>
+
+                                <TextView
+                                    android:id="@+id/trendWindowSummaryText"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="6dp"
+                                    android:ellipsize="end"
+                                    android:fontFamily="@font/dm_mono_regular"
+                                    android:maxLines="1"
+                                    android:textColor="@color/text_muted_alt"
+                                    android:textSize="11sp"
+                                    android:visibility="invisible" />
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="0dp"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:orientation="horizontal"
+                                    android:paddingBottom="8dp">
+
+                                    <TextView
+                                        android:id="@+id/glucoseValueText"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="@font/dm_mono_medium"
+                                        android:includeFontPadding="false"
+                                        android:letterSpacing="-0.075"
+                                        android:textSize="92sp" />
+
+                                    <LinearLayout
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="10dp"
+                                        android:gravity="center_vertical"
+                                        android:orientation="vertical"
+                                        android:paddingTop="20dp">
+
+                                        <TextView
+                                            android:id="@+id/unitText"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="@font/dm_mono_medium"
+                                            android:text="mmol/L"
+                                            android:textSize="14sp" />
+
+                                        <ImageView
+                                            android:id="@+id/trendArrow"
+                                            android:layout_width="34dp"
+                                            android:layout_height="34dp"
+                                            android:layout_marginTop="12dp"
+                                            android:contentDescription="趋势"
+                                            android:src="@drawable/ic_arrow_right"
+                                            android:visibility="visible" />
+                                    </LinearLayout>
+                                </LinearLayout>
+
+                                <TextView
+                                    android:id="@+id/glucoseCorrectionSummaryText"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:layout_marginBottom="8dp"
+                                    android:background="@drawable/bg_correction_badge"
+                                    android:fontFamily="@font/dm_mono_medium"
+                                    android:maxLines="1"
+                                    android:paddingStart="10dp"
+                                    android:paddingTop="4dp"
+                                    android:paddingEnd="10dp"
+                                    android:paddingBottom="4dp"
+                                    android:textColor="@color/glucose_high_ink"
+                                    android:textSize="11sp"
+                                    android:visibility="gone" />
+
+                                <View
+                                    android:id="@+id/glucoseSummaryDivider"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="1dp"
+                                    android:layout_marginBottom="0dp"
+                                    android:background="@color/green_divider"
+                                    android:alpha="0.65" />
+                            </LinearLayout>
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:id="@+id/trendSection"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:paddingTop="16dp"
+                            android:paddingBottom="16dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="8dp"
+                                android:layout_marginStart="20dp"
+                                android:layout_marginEnd="20dp"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/trendTitleText"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    android:fontFamily="@font/manrope_semibold"
+                                    android:text="血糖报告 ›"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="13sp" />
+
+                                <LinearLayout
+                                    android:id="@+id/rangePills"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:background="@drawable/bg_range_pills"
+                                    android:orientation="horizontal"
+                                    android:padding="4dp">
+
+                                    <TextView
+                                        android:id="@+id/range1h"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:background="@drawable/bg_range_pill"
+                                        android:clickable="true"
+                                        android:focusable="true"
+                                        android:fontFamily="@font/dm_mono_regular"
+                                        android:gravity="center"
+                                        android:paddingStart="9dp"
+                                        android:paddingTop="4dp"
+                                        android:paddingEnd="9dp"
+                                        android:paddingBottom="4dp"
+                                        android:text="1H"
+                                        android:textColor="@color/text_muted_alt"
+                                        android:textSize="10sp" />
+
+                                    <TextView
+                                        android:id="@+id/range3h"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:background="@drawable/bg_range_pill"
+                                        android:clickable="true"
+                                        android:focusable="true"
+                                        android:fontFamily="@font/dm_mono_regular"
+                                        android:gravity="center"
+                                        android:paddingStart="10dp"
+                                        android:paddingTop="4dp"
+                                        android:paddingEnd="10dp"
+                                        android:paddingBottom="4dp"
+                                        android:text="3H"
+                                        android:textColor="@color/text_muted_alt"
+                                        android:textSize="10sp" />
+
+                                    <TextView
+                                        android:id="@+id/range6h"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:background="@drawable/bg_range_pill_selected"
+                                        android:clickable="true"
+                                        android:focusable="true"
+                                        android:fontFamily="@font/dm_mono_regular"
+                                        android:gravity="center"
+                                        android:paddingStart="10dp"
+                                        android:paddingTop="4dp"
+                                        android:paddingEnd="10dp"
+                                        android:paddingBottom="4dp"
+                                        android:text="6H"
+                                        android:textColor="@color/green_ink"
+                                        android:textSize="10sp" />
+
+                                    <TextView
+                                        android:id="@+id/range12h"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:background="@drawable/bg_range_pill"
+                                        android:clickable="true"
+                                        android:focusable="true"
+                                        android:fontFamily="@font/dm_mono_regular"
+                                        android:gravity="center"
+                                        android:paddingStart="10dp"
+                                        android:paddingTop="4dp"
+                                        android:paddingEnd="10dp"
+                                        android:paddingBottom="4dp"
+                                        android:text="12H"
+                                        android:textColor="@color/text_muted_alt"
+                                        android:textSize="10sp" />
+
+                                    <TextView
+                                        android:id="@+id/range24h"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:background="@drawable/bg_range_pill"
+                                        android:clickable="true"
+                                        android:focusable="true"
+                                        android:fontFamily="@font/dm_mono_regular"
+                                        android:gravity="center"
+                                        android:paddingStart="10dp"
+                                        android:paddingTop="4dp"
+                                        android:paddingEnd="10dp"
+                                        android:paddingBottom="4dp"
+                                        android:text="24H"
+                                        android:textColor="@color/text_muted_alt"
+                                        android:textSize="10sp" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <FrameLayout
+                                android:id="@+id/trendChartFrame"
+                                android:layout_width="match_parent"
+                                android:layout_height="310dp">
+
+                                <com.sam.closedloop.ui.home.GlucoseChartAxisView
+                                    android:id="@+id/chartAxis"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent" />
+
+                                <com.sam.closedloop.ui.home.GlucoseTrendChartView
+                                    android:id="@+id/trendChart"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:id="@+id/trendSummaryGrid"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="20dp"
+                                android:layout_marginTop="2dp"
+                                android:layout_marginEnd="20dp"
+                                android:orientation="vertical">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="60dp"
+                                    android:orientation="horizontal">
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="1"
+                                        android:gravity="center_vertical"
+                                        android:orientation="vertical"
+                                        android:paddingStart="12dp"
+                                        android:paddingEnd="12dp">
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="@font/manrope_semibold"
+                                            android:text="最高血糖"
+                                            android:textColor="@color/text_primary"
+                                            android:textSize="10sp" />
+
+                                        <LinearLayout
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginTop="3dp"
+                                            android:gravity="bottom"
+                                            android:orientation="horizontal">
+
+                                            <TextView
+                                                android:id="@+id/trendHighestValueText"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:fontFamily="@font/dm_mono_medium"
+                                                android:includeFontPadding="false"
+                                                android:text="--.-"
+                                                android:textColor="@color/text_primary"
+                                                android:textSize="20sp" />
+
+                                            <TextView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_marginStart="4dp"
+                                                android:fontFamily="@font/dm_mono_regular"
+                                                android:text="mmol/L"
+                                                android:textColor="@color/text_muted"
+                                                android:textSize="9sp" />
+                                        </LinearLayout>
+                                    </LinearLayout>
+
+                                    <View
+                                        android:layout_width="1dp"
+                                        android:layout_height="36dp"
+                                        android:layout_gravity="center_vertical"
+                                        android:alpha="0.5"
+                                        android:background="@color/green_divider" />
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="1"
+                                        android:gravity="center_vertical"
+                                        android:orientation="vertical"
+                                        android:paddingStart="12dp"
+                                        android:paddingEnd="12dp">
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="@font/manrope_semibold"
+                                            android:text="最低血糖"
+                                            android:textColor="@color/text_primary"
+                                            android:textSize="10sp" />
+
+                                        <LinearLayout
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginTop="3dp"
+                                            android:gravity="bottom"
+                                            android:orientation="horizontal">
+
+                                            <TextView
+                                                android:id="@+id/trendLowestValueText"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:fontFamily="@font/dm_mono_medium"
+                                                android:includeFontPadding="false"
+                                                android:text="--.-"
+                                                android:textColor="@color/text_primary"
+                                                android:textSize="20sp" />
+
+                                            <TextView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_marginStart="4dp"
+                                                android:fontFamily="@font/dm_mono_regular"
+                                                android:text="mmol/L"
+                                                android:textColor="@color/text_muted"
+                                                android:textSize="9sp" />
+                                        </LinearLayout>
+                                    </LinearLayout>
+                                </LinearLayout>
+
+                                <View
+                                    android:layout_width="match_parent"
+                                    android:layout_height="1dp"
+                                    android:layout_marginStart="10dp"
+                                    android:layout_marginEnd="10dp"
+                                    android:alpha="0.5"
+                                    android:background="@color/green_divider" />
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="60dp"
+                                    android:orientation="horizontal">
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="1"
+                                        android:gravity="center_vertical"
+                                        android:orientation="vertical"
+                                        android:paddingStart="12dp"
+                                        android:paddingEnd="12dp">
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="@font/manrope_semibold"
+                                            android:text="平均血糖"
+                                            android:textColor="@color/text_primary"
+                                            android:textSize="10sp" />
+
+                                        <LinearLayout
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginTop="3dp"
+                                            android:gravity="bottom"
+                                            android:orientation="horizontal">
+
+                                            <TextView
+                                                android:id="@+id/trendAverageValueText"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:fontFamily="@font/dm_mono_medium"
+                                                android:includeFontPadding="false"
+                                                android:text="--.-"
+                                                android:textColor="@color/text_primary"
+                                                android:textSize="20sp" />
+
+                                            <TextView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_marginStart="4dp"
+                                                android:fontFamily="@font/dm_mono_regular"
+                                                android:text="mmol/L"
+                                                android:textColor="@color/text_muted"
+                                                android:textSize="9sp" />
+                                        </LinearLayout>
+                                    </LinearLayout>
+
+                                    <View
+                                        android:layout_width="1dp"
+                                        android:layout_height="36dp"
+                                        android:layout_gravity="center_vertical"
+                                        android:alpha="0.5"
+                                        android:background="@color/green_divider" />
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="1"
+                                        android:gravity="center_vertical"
+                                        android:orientation="vertical"
+                                        android:paddingStart="12dp"
+                                        android:paddingEnd="12dp">
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="@font/manrope_semibold"
+                                            android:text="最大血糖波动"
+                                            android:textColor="@color/text_primary"
+                                            android:textSize="10sp" />
+
+                                        <LinearLayout
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginTop="3dp"
+                                            android:gravity="bottom"
+                                            android:orientation="horizontal">
+
+                                            <TextView
+                                                android:id="@+id/trendFluctuationValueText"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:fontFamily="@font/dm_mono_medium"
+                                                android:includeFontPadding="false"
+                                                android:text="--.-"
+                                                android:textColor="@color/text_primary"
+                                                android:textSize="20sp" />
+
+                                            <TextView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_marginStart="4dp"
+                                                android:fontFamily="@font/dm_mono_regular"
+                                                android:text="mmol/L"
+                                                android:textColor="@color/text_muted"
+                                                android:textSize="9sp" />
+                                        </LinearLayout>
+                                    </LinearLayout>
+                                </LinearLayout>
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/personalizationGuideCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:visibility="gone"
+                    app:cardBackgroundColor="@color/green_wash"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/green_divider"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="16dp">
+
+                        <FrameLayout
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="@drawable/bg_icon_circle_green">
+
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_gravity="center"
+                                android:contentDescription="完善主页"
+                                android:src="@drawable/ic_user_round"
+                                app:tint="@color/green_ink" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/personalizationGuideHint"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:fontFamily="@font/manrope_regular"
+                                android:textColor="@color/text_muted"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/personalizationGuideAction"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:background="@drawable/bg_dialog_button_primary"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:fontFamily="@font/manrope_semibold"
+                            android:gravity="center"
+                            android:paddingStart="14dp"
+                            android:paddingEnd="14dp"
+                            android:text="去设置"
+                            android:textColor="@android:color/white"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginTop="24dp"
+                    android:layout_marginBottom="8dp"
+                    android:fontFamily="@font/manrope_medium"
+                    android:letterSpacing="0.08"
+                    android:text="显示设置"
+                    android:textColor="@color/text_muted_alt"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="@color/surface"
+                    app:strokeColor="@color/card_border_alt"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:id="@+id/glucoseBackgroundSetting"
+                            android:layout_width="match_parent"
+                            android:layout_height="72dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp">
+
+                            <FrameLayout
+                                android:layout_width="52dp"
+                                android:layout_height="52dp"
+                                android:background="@drawable/bg_personalization_preview"
+                                android:clipToOutline="false">
+
+                                <ImageView
+                                    android:id="@+id/glucoseBackgroundPreview"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:background="@drawable/bg_personalization_preview"
+                                    android:clipToOutline="true"
+                                    android:scaleType="centerCrop"
+                                    android:visibility="gone" />
+
+                                <TextView
+                                    android:id="@+id/glucoseBackgroundPlaceholder"
+                                    android:layout_width="34dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:ellipsize="end"
+                                    android:gravity="center"
+                                    android:includeFontPadding="false"
+                                    android:maxLines="1"
+                                    android:singleLine="true"
+                                    android:text="背景"
+                                    android:textColor="@color/green_primary"
+                                    android:textSize="10sp" />
+
+                                <TextView
+                                    android:id="@+id/glucoseBackgroundEditHint"
+                                    android:layout_width="24dp"
+                                    android:layout_height="14dp"
+                                    android:layout_gravity="bottom|right"
+                                    android:layout_marginRight="2dp"
+                                    android:layout_marginBottom="2dp"
+                                    android:background="@drawable/bg_dialog_button_primary"
+                                    android:gravity="center"
+                                    android:text="编辑"
+                                    android:textColor="@android:color/white"
+                                    android:textSize="7sp" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/manrope_medium"
+                                    android:text="血糖背景图设置"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="14sp" />
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginStart="72dp"
+                            android:background="@color/row_divider_alt" />
+
+                        <LinearLayout
+                            android:id="@+id/appIconSetting"
+                            android:layout_width="match_parent"
+                            android:layout_height="72dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp">
+
+                            <FrameLayout
+                                android:layout_width="52dp"
+                                android:layout_height="52dp"
+                                android:background="@drawable/bg_personalization_preview"
+                                android:clipToOutline="true">
+
+                                <ImageView
+                                    android:id="@+id/appIconPreview"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:background="@drawable/bg_personalization_preview"
+                                    android:clipToOutline="true"
+                                    android:scaleType="centerCrop"
+                                    android:visibility="gone" />
+
+                                <TextView
+                                    android:id="@+id/appIconPlaceholder"
+                                    android:layout_width="34dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:ellipsize="end"
+                                    android:gravity="center"
+                                    android:includeFontPadding="false"
+                                    android:maxLines="1"
+                                    android:singleLine="true"
+                                    android:text="图标"
+                                    android:textColor="@color/green_primary"
+                                    android:textSize="10sp" />
+
+                                <TextView
+                                    android:id="@+id/appIconEditHint"
+                                    android:layout_width="24dp"
+                                    android:layout_height="14dp"
+                                    android:layout_gravity="bottom|right"
+                                    android:layout_marginRight="2dp"
+                                    android:layout_marginBottom="2dp"
+                                    android:background="@drawable/bg_dialog_button_primary"
+                                    android:gravity="center"
+                                    android:text="编辑"
+                                    android:textColor="@android:color/white"
+                                    android:textSize="7sp" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/manrope_medium"
+                                    android:text="图标设置"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="14sp" />
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </ScrollView>
+
+
+        <androidx.compose.ui.platform.ComposeView
+            android:id="@+id/inventoryPage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <androidx.compose.ui.platform.ComposeView
+            android:id="@+id/albumPage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+
+        <ScrollView
+            android:id="@+id/settingsPage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="20dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="32dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="20dp"
+                    android:fontFamily="@font/manrope_semibold"
+                    android:text="设置"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="28sp"
+                    android:letterSpacing="-0.02" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="@color/surface"
+                    app:strokeColor="@color/card_border_alt"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:id="@+id/profileEntryCard"
+                        android:layout_width="match_parent"
+                        android:layout_height="72dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp">
+
+                        <FrameLayout
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:background="@drawable/bg_icon_circle_green">
+
+                            <ImageView
+                                android:id="@+id/settingsProfileAvatarImage"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/bg_avatar_circle"
+                                android:clipToOutline="true"
+                                android:contentDescription="个人头像"
+                                android:scaleType="centerCrop"
+                                android:visibility="gone" />
+
+                            <ImageView
+                                android:id="@+id/settingsProfileDefaultIcon"
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_user_round"
+                                app:tint="@color/green_primary" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/manrope_semibold"
+                                android:text="我的控糖空间"
+                                android:textColor="@color/text_primary"
+                                android:textSize="14sp" />
+
+                        </LinearLayout>
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:src="@drawable/ic_chevron_right"
+                            app:tint="@color/text_muted_alt" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="@color/surface"
+                    app:strokeColor="@color/card_border_alt"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="16dp"
+                            android:paddingTop="12dp"
+                            android:paddingEnd="16dp"
+                            android:paddingBottom="12dp">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/manrope_semibold"
+                                    android:text="血糖数据来源"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:text="选择当前使用的设备"
+                                    android:textColor="@color/text_muted_alt"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/sourceListToggle"
+                                android:layout_width="wrap_content"
+                                android:layout_height="48dp"
+                                android:background="?attr/selectableItemBackgroundBorderless"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:minWidth="72dp"
+                                android:orientation="horizontal"
+                                android:paddingStart="8dp"
+                                android:paddingEnd="4dp">
+
+                                <TextView
+                                    android:id="@+id/sourceListToggleText"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/manrope_medium"
+                                    android:text="收起"
+                                    android:textColor="@color/green_primary"
+                                    android:textSize="13sp" />
+
+                                <ImageView
+                                    android:id="@+id/sourceListToggleIcon"
+                                    android:layout_width="16dp"
+                                    android:layout_height="16dp"
+                                    android:layout_marginStart="2dp"
+                                    android:rotation="-90"
+                                    android:src="@drawable/ic_chevron_right"
+                                    app:tint="@color/green_primary" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/row_divider" />
+
+                        <include
+                            android:id="@+id/sourceGuijiQ"
+                            layout="@layout/item_source_row"
+                            android:layout_width="match_parent"
+                            android:layout_height="64dp" />
+
+                        <include
+                            android:id="@+id/sourceGuijiD"
+                            layout="@layout/item_source_row"
+                            android:layout_width="match_parent"
+                            android:layout_height="64dp" />
+
+                        <include
+                            android:id="@+id/sourceGuijiHealth"
+                            layout="@layout/item_source_row"
+                            android:layout_width="match_parent"
+                            android:layout_height="64dp" />
+
+                        <include
+                            android:id="@+id/sourceOmron"
+                            layout="@layout/item_source_row"
+                            android:layout_width="match_parent"
+                            android:layout_height="64dp" />
+
+                        <include
+                            android:id="@+id/sourceOutai"
+                            layout="@layout/item_source_row"
+                            android:layout_width="match_parent"
+                            android:layout_height="64dp" />
+
+                        <include
+                            android:id="@+id/sourceYuwell"
+                            layout="@layout/item_source_row"
+                            android:layout_width="match_parent"
+                            android:layout_height="64dp" />
+
+                        <include
+                            android:id="@+id/sourceWeitai"
+                            layout="@layout/item_source_row"
+                            android:layout_width="match_parent"
+                            android:layout_height="64dp" />
+
+                        <include
+                            android:id="@+id/sourceWeitaiDongtai"
+                            layout="@layout/item_source_row"
+                            android:layout_width="match_parent"
+                            android:layout_height="64dp" />
+
+                        <include
+                            android:id="@+id/sourceSannuo"
+                            layout="@layout/item_source_row"
+                            android:layout_width="match_parent"
+                            android:layout_height="64dp" />
+
+                        <include
+                            android:id="@+id/sourceCofoe"
+                            layout="@layout/item_source_row"
+                            android:layout_width="match_parent"
+                            android:layout_height="64dp" />
+
+                        <include
+                            android:id="@+id/sourceWondfo"
+                            layout="@layout/item_source_row"
+                            android:layout_width="match_parent"
+                            android:layout_height="64dp" />
+
+                        <include
+                            android:id="@+id/sourceBeiwen"
+                            layout="@layout/item_source_row"
+                            android:layout_width="match_parent"
+                            android:layout_height="64dp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="@color/surface"
+                    app:strokeColor="@color/card_border_alt"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:paddingStart="16dp"
+                            android:paddingTop="12dp"
+                            android:paddingEnd="16dp"
+                            android:paddingBottom="12dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/manrope_semibold"
+                                android:text="支持帮助"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/row_divider" />
+
+                        <LinearLayout
+                            android:id="@+id/systemPermissionRow"
+                            android:layout_width="match_parent"
+                            android:layout_height="64dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp">
+
+                            <ImageView
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:background="@drawable/bg_icon_circle_green_soft"
+                                android:padding="10dp"
+                                android:src="@drawable/ic_shield_check"
+                                app:tint="@color/green_primary" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/manrope_medium"
+                                android:text="权限管理"
+                                android:textColor="@color/text_primary"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="一键检测 ›"
+                                android:textColor="@color/green_primary"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/row_divider" />
+
+                        <!-- 帮助文档入口暂时隐藏，保留布局代码以便后续恢复。
+                        <LinearLayout
+                            android:id="@+id/notificationHelpCenterRow"
+                            android:layout_width="match_parent"
+                            android:layout_height="64dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp">
+
+                            <ImageView
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:background="@drawable/bg_icon_circle_green_soft"
+                                android:padding="8dp"
+                                android:src="@drawable/ic_help_chat" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/manrope_medium"
+                                android:text="帮助文档"
+                                android:textColor="@color/text_primary"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="血糖读取排查 ›"
+                                android:textColor="@color/green_primary"
+                            android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/row_divider" />
+                        -->
+
+                        <LinearLayout
+                            android:id="@+id/aboutLoopBridgeRow"
+                            android:layout_width="match_parent"
+                            android:layout_height="64dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp">
+
+                            <ImageView
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:background="@drawable/bg_icon_circle_green_soft"
+                                android:padding="9dp"
+                                android:src="@drawable/ic_info_circle" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/manrope_medium"
+                                android:text="关于闭环助手"
+                                android:textColor="@color/text_primary"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="关于 ›"
+                                android:textColor="@color/green_primary"
+                            android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/row_divider" />
+
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+        </ScrollView>
+
+        <ScrollView
+            android:id="@+id/profilePage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="20dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="32dp">
+
+                <LinearLayout
+                    android:id="@+id/profileBackButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="20dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:rotation="180"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="@color/green_primary" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:fontFamily="@font/manrope_medium"
+                        android:text="设置"
+                        android:textColor="@color/green_primary"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/manrope_semibold"
+                        android:letterSpacing="-0.02"
+                        android:text="我的控糖空间"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="28sp" />
+
+                </FrameLayout>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="@color/surface"
+                    app:strokeColor="@color/card_border_alt"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="16dp"
+                        android:paddingTop="12dp"
+                        android:paddingEnd="16dp"
+                        android:paddingBottom="12dp">
+
+                        <LinearLayout
+                            android:id="@+id/profileAvatarButton"
+                            android:layout_width="56dp"
+                            android:layout_height="wrap_content"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical">
+
+                            <FrameLayout
+                                android:layout_width="56dp"
+                                android:layout_height="56dp"
+                                android:background="@drawable/bg_avatar_circle">
+
+                                <ImageView
+                                    android:id="@+id/profileAvatarImage"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:background="@drawable/bg_avatar_circle"
+                                    android:clipToOutline="true"
+                                    android:contentDescription="个人头像"
+                                    android:scaleType="centerCrop"
+                                    android:visibility="gone" />
+
+                                <TextView
+                                    android:id="@+id/profileAvatarInitial"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:fontFamily="@font/manrope_semibold"
+                                    android:text="头像"
+                                    android:textColor="@color/green_primary"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:id="@+id/profileAvatarEditHint"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="bottom|center_horizontal"
+                                    android:layout_marginBottom="2dp"
+                                    android:background="@drawable/bg_dialog_button_primary"
+                                    android:ellipsize="none"
+                                    android:fontFamily="@font/manrope_semibold"
+                                    android:includeFontPadding="false"
+                                    android:maxLines="1"
+                                    android:paddingStart="5dp"
+                                    android:paddingTop="2dp"
+                                    android:paddingEnd="5dp"
+                                    android:paddingBottom="2dp"
+                                    android:singleLine="true"
+                                    android:text="编辑"
+                                    android:textColor="@android:color/white"
+                                    android:textSize="8sp" />
+                            </FrameLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/profileDetailsButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_weight="1"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/profileNicknameText"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/manrope_semibold"
+                                android:text="糖友"
+                                android:textColor="@color/text_primary"
+                                android:textSize="16sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:text="编辑名字"
+                                android:textColor="@color/text_muted_alt"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_chevron_right"
+                            app:tint="@color/text_muted_alt" />
+
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:fontFamily="@font/manrope_medium"
+                    android:letterSpacing="0.08"
+                    android:text="血糖设置"
+                    android:textColor="@color/text_muted_alt"
+                    android:textSize="12sp" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardBackgroundColor="@color/surface"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/card_border_alt"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:id="@+id/glucoseCorrectionRow"
+                            android:layout_width="match_parent"
+                            android:layout_height="60dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/manrope_medium"
+                                android:text="血糖校准"
+                                android:textColor="@color/text_primary"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:id="@+id/glucoseCorrectionStatusText"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="未启用"
+                                android:textColor="@color/text_muted_alt"
+                                android:textSize="12sp" />
+
+                            <ImageView
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:layout_marginStart="8dp"
+                                android:src="@drawable/ic_chevron_right"
+                                app:tint="@color/text_muted_alt" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginStart="16dp"
+                            android:background="@color/row_divider_alt" />
+
+                        <LinearLayout
+                            android:id="@+id/thresholdCard"
+                            android:layout_width="match_parent"
+                            android:layout_height="60dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/manrope_medium"
+                                android:text="目标范围"
+                                android:textColor="@color/text_primary"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:id="@+id/thresholdRangeText"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/dm_mono_medium"
+                                android:text="4.0 — 10.0"
+                                android:textColor="@color/green_primary"
+                                android:textSize="13sp" />
+
+                            <ImageView
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:layout_marginStart="8dp"
+                                android:src="@drawable/ic_chevron_right"
+                                app:tint="@color/text_muted_alt" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginStart="16dp"
+                            android:background="@color/row_divider_alt" />
+
+                        <LinearLayout
+                            android:id="@+id/glucoseAlertCard"
+                            android:layout_width="match_parent"
+                            android:layout_height="60dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/manrope_medium"
+                                android:text="血糖报警"
+                                android:textColor="@color/text_primary"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:id="@+id/glucoseAlertStatusText"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="未开启"
+                                android:textColor="@color/text_muted_alt"
+                                android:textSize="12sp" />
+
+                            <ImageView
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:layout_marginStart="8dp"
+                                android:src="@drawable/ic_chevron_right"
+                                app:tint="@color/text_muted_alt" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginStart="16dp"
+                            android:background="@color/row_divider_alt" />
+
+                        <LinearLayout
+                            android:id="@+id/aapsBroadcastRow"
+                            android:layout_width="match_parent"
+                            android:layout_height="60dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/manrope_medium"
+                                android:text="AAPS 广播"
+                                android:textColor="@color/text_primary"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:id="@+id/aapsBroadcastGuideButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="8dp"
+                                android:text="说明"
+                                android:textColor="@color/green_primary"
+                                android:textSize="12sp" />
+
+                            <androidx.appcompat.widget.SwitchCompat
+                                android:id="@+id/broadcastSwitch"
+                                android:layout_width="48dp"
+                                android:layout_height="28dp"
+                                android:thumb="@drawable/switch_thumb"
+                                android:track="@drawable/switch_track"
+                                app:thumbTint="@color/switch_thumb_tint"
+                                app:trackTint="@color/switch_track_tint" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginStart="16dp"
+                            android:background="@color/row_divider_alt" />
+
+                        <LinearLayout
+                            android:id="@+id/calendarWritingRow"
+                            android:layout_width="match_parent"
+                            android:layout_height="60dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/manrope_medium"
+                                android:text="写入日历"
+                                android:textColor="@color/text_primary"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:id="@+id/calendarWritingGuideButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="8dp"
+                                android:text="说明"
+                                android:textColor="@color/green_primary"
+                                android:textSize="12sp" />
+
+                            <androidx.appcompat.widget.SwitchCompat
+                                android:id="@+id/calendarWritingSwitch"
+                                android:layout_width="48dp"
+                                android:layout_height="28dp"
+                                android:thumb="@drawable/switch_thumb"
+                                android:track="@drawable/switch_track"
+                                app:thumbTint="@color/switch_thumb_tint"
+                                app:trackTint="@color/switch_track_tint" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginStart="16dp"
+                            android:background="@color/row_divider_alt" />
+
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginStart="16dp"
+                            android:background="@color/row_divider_alt" />
+
+                        <View android:layout_width="match_parent" android:layout_height="1dp"
+                            android:layout_marginStart="16dp" android:background="@color/row_divider_alt" />
+                        <LinearLayout
+                            android:id="@+id/inventoryVisibilityRow"
+                            android:layout_width="match_parent"
+                            android:layout_height="60dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/manrope_medium"
+                                    android:text="耗材管家"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="14sp" />
+                            </LinearLayout>
+
+                            <androidx.appcompat.widget.SwitchCompat
+                                android:id="@+id/inventoryVisibilitySwitch"
+                                android:layout_width="48dp"
+                                android:layout_height="28dp"
+                                android:checked="true"
+                                android:contentDescription="显示耗材管家"
+                                android:thumb="@drawable/switch_thumb"
+                                android:track="@drawable/switch_track"
+                                app:thumbTint="@color/switch_thumb_tint"
+                                app:trackTint="@color/switch_track_tint" />
+                        </LinearLayout>
+                        <View android:layout_width="match_parent" android:layout_height="1dp"
+                            android:layout_marginStart="16dp" android:background="@color/row_divider_alt" />
+                        <LinearLayout
+                            android:id="@+id/albumVisibilityRow"
+                            android:layout_width="match_parent"
+                            android:layout_height="60dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/manrope_medium"
+                                    android:text="检查单"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="14sp" />
+                            </LinearLayout>
+
+                            <androidx.appcompat.widget.SwitchCompat
+                                android:id="@+id/albumVisibilitySwitch"
+                                android:layout_width="48dp"
+                                android:layout_height="28dp"
+                                android:checked="true"
+                                android:contentDescription="显示检查单"
+                                android:thumb="@drawable/switch_thumb"
+                                android:track="@drawable/switch_track"
+                                app:thumbTint="@color/switch_thumb_tint"
+                                app:trackTint="@color/switch_track_tint" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginTop="24dp"
+                    android:layout_marginBottom="8dp"
+                    android:fontFamily="@font/manrope_medium"
+                    android:letterSpacing="0.08"
+                    android:text="显示设置"
+                    android:textColor="@color/text_muted_alt"
+                    android:textSize="12sp" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="@color/surface"
+                    app:strokeColor="@color/card_border_alt"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:id="@+id/followSystemThemeSetting"
+                            android:layout_width="match_parent"
+                            android:layout_height="72dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/manrope_medium"
+                                    android:text="自动跟随系统"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="3dp"
+                                    android:fontFamily="@font/manrope_regular"
+                                    android:text="随系统切换浅色或深色外观"
+                                    android:textColor="@color/text_muted"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+
+                            <androidx.appcompat.widget.SwitchCompat
+                                android:id="@+id/followSystemThemeSwitch"
+                                android:layout_width="48dp"
+                                android:layout_height="28dp"
+                                android:contentDescription="自动跟随系统主题"
+                                android:thumb="@drawable/switch_thumb"
+                                android:track="@drawable/switch_track"
+                                app:thumbTint="@color/switch_thumb_tint"
+                                app:trackTint="@color/switch_track_tint" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginStart="16dp"
+                            android:background="@color/row_divider_alt" />
+
+                        <LinearLayout
+                            android:id="@+id/floatingOverlaySetting"
+                            android:layout_width="match_parent"
+                            android:layout_height="72dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp">
+
+                            <FrameLayout
+                                android:id="@+id/floatingOverlayPreviewContainer"
+                                android:layout_width="52dp"
+                                android:layout_height="40dp"
+                                android:background="@drawable/bg_floating_overlay_clip"
+                                android:clipToOutline="true">
+
+                                <ImageView
+                                    android:id="@+id/floatingOverlayPreviewDefault"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:background="@drawable/bg_floating_overlay_preview"
+                                    android:contentDescription="@null"
+                                    android:scaleType="fitXY" />
+
+                                <ImageView
+                                    android:id="@+id/floatingOverlayBackgroundPreview"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:clipToOutline="true"
+                                    android:scaleType="centerCrop"
+                                    android:visibility="gone" />
+
+                                <TextView
+                                    android:id="@+id/floatingOverlayBackgroundPlaceholder"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:fontFamily="@font/manrope_semibold"
+                                    android:gravity="top|center_horizontal"
+                                    android:includeFontPadding="false"
+                                    android:paddingTop="3dp"
+                                    android:text="5.1"
+                                    android:textColor="@color/glucose_normal_ink"
+                                    android:textSize="16sp" />
+
+                                <TextView
+                                    android:id="@+id/floatingOverlayEditHint"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="bottom|center_horizontal"
+                                    android:layout_marginBottom="2dp"
+                                    android:background="@drawable/bg_dialog_button_primary"
+                                    android:ellipsize="none"
+                                    android:fontFamily="@font/manrope_semibold"
+                                    android:includeFontPadding="false"
+                                    android:maxLines="1"
+                                    android:paddingStart="5dp"
+                                    android:paddingTop="2dp"
+                                    android:paddingEnd="5dp"
+                                    android:paddingBottom="2dp"
+                                    android:singleLine="true"
+                                    android:text="编辑"
+                                    android:textColor="@android:color/white"
+                                    android:textSize="8sp" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/manrope_medium"
+                                    android:text="悬浮球"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:id="@+id/floatingOverlayOpacitySummary"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="3dp"
+                                    android:fontFamily="@font/manrope_regular"
+                                    android:text="背景透明度 0%"
+                                    android:textColor="@color/text_muted"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/floatingOverlayBackgroundResetButton"
+                                android:layout_width="44dp"
+                                android:layout_height="28dp"
+                                android:layout_marginStart="8dp"
+                                android:background="@drawable/bg_dialog_button_secondary"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:fontFamily="@font/manrope_medium"
+                                android:gravity="center"
+                                android:text="重置"
+                                android:textColor="@color/green_primary"
+                                android:textSize="11sp"
+                                android:visibility="gone" />
+
+                            <androidx.appcompat.widget.SwitchCompat
+                                android:id="@+id/floatingOverlaySwitch"
+                                android:layout_width="48dp"
+                                android:layout_height="28dp"
+                                android:layout_marginStart="8dp"
+                                android:thumb="@drawable/switch_thumb"
+                                android:track="@drawable/switch_track"
+                                app:thumbTint="@color/switch_thumb_tint"
+                                app:trackTint="@color/switch_track_tint" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginStart="72dp"
+                            android:background="@color/row_divider_alt" />
+
+                        <LinearLayout
+                            android:id="@+id/profileGlucoseBackgroundSetting"
+                            android:layout_width="match_parent"
+                            android:layout_height="72dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp">
+
+                            <FrameLayout
+                                android:layout_width="52dp"
+                                android:layout_height="52dp"
+                                android:background="@drawable/bg_personalization_preview"
+                                android:clipToOutline="false">
+
+                                <ImageView
+                                    android:id="@+id/profileGlucoseBackgroundPreview"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:background="@drawable/bg_personalization_preview"
+                                    android:clipToOutline="true"
+                                    android:scaleType="centerCrop"
+                                    android:visibility="gone" />
+
+                                <TextView
+                                    android:id="@+id/profileGlucoseBackgroundPlaceholder"
+                                    android:layout_width="34dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:ellipsize="end"
+                                    android:gravity="center"
+                                    android:includeFontPadding="false"
+                                    android:maxLines="1"
+                                    android:singleLine="true"
+                                    android:text="背景"
+                                    android:textColor="@color/green_primary"
+                                    android:textSize="10sp" />
+
+                                <TextView
+                                    android:id="@+id/profileGlucoseBackgroundEditHint"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="bottom|center_horizontal"
+                                    android:layout_marginBottom="2dp"
+                                    android:background="@drawable/bg_dialog_button_primary"
+                                    android:ellipsize="none"
+                                    android:fontFamily="@font/manrope_semibold"
+                                    android:includeFontPadding="false"
+                                    android:maxLines="1"
+                                    android:paddingStart="5dp"
+                                    android:paddingTop="2dp"
+                                    android:paddingEnd="5dp"
+                                    android:paddingBottom="2dp"
+                                    android:singleLine="true"
+                                    android:text="编辑"
+                                    android:textColor="@android:color/white"
+                                    android:textSize="8sp" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/manrope_medium"
+                                    android:text="血糖背景图设置"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="14sp" />
+
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/profileGlucoseBackgroundResetButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="32dp"
+                                android:layout_marginStart="8dp"
+                                android:background="@drawable/bg_dialog_button_secondary"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:fontFamily="@font/manrope_medium"
+                                android:gravity="center"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:text="重置"
+                                android:textColor="@color/green_primary"
+                                android:textSize="12sp"
+                                android:visibility="gone" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginStart="72dp"
+                            android:background="@color/row_divider_alt" />
+
+                        <LinearLayout
+                            android:id="@+id/profileAppIconSetting"
+                            android:layout_width="match_parent"
+                            android:layout_height="72dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp">
+
+                            <FrameLayout
+                                android:layout_width="52dp"
+                                android:layout_height="52dp"
+                                android:background="@drawable/bg_personalization_preview">
+
+                                <ImageView
+                                    android:id="@+id/profileAppIconPreview"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:background="@drawable/bg_personalization_preview"
+                                    android:clipToOutline="true"
+                                    android:scaleType="centerCrop"
+                                    android:visibility="gone" />
+
+                                <TextView
+                                    android:id="@+id/profileAppIconPlaceholder"
+                                    android:layout_width="34dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:ellipsize="end"
+                                    android:gravity="center"
+                                    android:includeFontPadding="false"
+                                    android:maxLines="1"
+                                    android:singleLine="true"
+                                    android:text="图标"
+                                    android:textColor="@color/green_primary"
+                                    android:textSize="10sp" />
+
+                                <TextView
+                                    android:id="@+id/profileAppIconEditHint"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="bottom|center_horizontal"
+                                    android:layout_marginBottom="2dp"
+                                    android:background="@drawable/bg_dialog_button_primary"
+                                    android:ellipsize="none"
+                                    android:fontFamily="@font/manrope_semibold"
+                                    android:includeFontPadding="false"
+                                    android:maxLines="1"
+                                    android:paddingStart="5dp"
+                                    android:paddingTop="2dp"
+                                    android:paddingEnd="5dp"
+                                    android:paddingBottom="2dp"
+                                    android:singleLine="true"
+                                    android:text="编辑"
+                                    android:textColor="@android:color/white"
+                                    android:textSize="8sp" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/manrope_medium"
+                                    android:text="桌面图标"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="14sp" />
+
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/profileAppIconAddToHomeButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="32dp"
+                                android:layout_marginStart="8dp"
+                                android:background="@drawable/bg_dialog_button_primary"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:fontFamily="@font/manrope_medium"
+                                android:gravity="center"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:text="添加到桌面"
+                                android:textColor="@android:color/white"
+                                android:textSize="12sp"
+                                android:visibility="gone" />
+
+                            <TextView
+                                android:id="@+id/profileAppIconResetButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="32dp"
+                                android:layout_marginStart="8dp"
+                                android:background="@drawable/bg_dialog_button_secondary"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:fontFamily="@font/manrope_medium"
+                                android:gravity="center"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:text="重置"
+                                android:textColor="@color/green_primary"
+                                android:textSize="12sp"
+                                android:visibility="gone" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginStart="72dp"
+                            android:background="@color/row_divider_alt" />
+
+                        <LinearLayout
+                            android:id="@+id/profileWidgetGuideSetting"
+                            android:layout_width="match_parent"
+                            android:layout_height="76dp"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp">
+
+                            <FrameLayout
+                                android:id="@+id/profileWidgetBackgroundSetting"
+                                android:layout_width="52dp"
+                                android:layout_height="52dp"
+                                android:background="@drawable/bg_widget_guide_icon"
+                                android:clickable="true"
+                                android:clipToOutline="true"
+                                android:focusable="true"
+                                android:gravity="center">
+
+                                <ImageView
+                                    android:id="@+id/profileWidgetBackgroundPreview"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:alpha="0.72"
+                                    android:contentDescription="@null"
+                                    android:scaleType="centerCrop"
+                                    android:visibility="gone" />
+
+                                <ImageView
+                                    android:layout_width="11dp"
+                                    android:layout_height="11dp"
+                                    android:layout_gravity="top|start"
+                                    android:layout_marginStart="6dp"
+                                    android:layout_marginTop="5dp"
+                                    android:contentDescription="@null"
+                                    android:src="@mipmap/ic_launcher" />
+
+                                <LinearLayout
+                                    android:id="@+id/profileWidgetValuePreview"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="top|start"
+                                    android:layout_marginStart="6dp"
+                                    android:layout_marginTop="16dp"
+                                    android:gravity="bottom"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="@font/dm_mono_medium"
+                                        android:includeFontPadding="false"
+                                        android:letterSpacing="-0.05"
+                                        android:text="5.7"
+                                        android:textColor="@color/glucose_normal_ink"
+                                        android:textSize="13sp" />
+
+                                    <ImageView
+                                        android:layout_width="10dp"
+                                        android:layout_height="10dp"
+                                        android:layout_marginStart="2dp"
+                                        android:layout_marginBottom="1dp"
+                                        android:contentDescription="@null"
+                                        android:src="@drawable/ic_arrow_right"
+                                        app:tint="@color/glucose_normal_ink" />
+                                </LinearLayout>
+
+                                <TextView
+                                    android:id="@+id/profileWidgetEditHint"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="bottom|center_horizontal"
+                                    android:layout_marginBottom="2dp"
+                                    android:background="@drawable/bg_dialog_button_primary"
+                                    android:ellipsize="none"
+                                    android:fontFamily="@font/manrope_semibold"
+                                    android:includeFontPadding="false"
+                                    android:maxLines="1"
+                                    android:paddingStart="5dp"
+                                    android:paddingTop="2dp"
+                                    android:paddingEnd="5dp"
+                                    android:paddingBottom="2dp"
+                                    android:singleLine="true"
+                                    android:text="编辑"
+                                    android:textColor="@android:color/white"
+                                    android:textSize="8sp" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/manrope_medium"
+                                    android:text="桌面小组件"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:id="@+id/profileWidgetTransparencySummary"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="3dp"
+                                    android:fontFamily="@font/manrope_regular"
+                                    android:text="背景透明度 2×2 0% · 4×2 0%"
+                                    android:textColor="@color/text_muted"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/profileWidgetBackgroundResetButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="32dp"
+                                android:layout_marginStart="8dp"
+                                android:background="@drawable/bg_dialog_button_secondary"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:fontFamily="@font/manrope_medium"
+                                android:gravity="center"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:text="重置"
+                                android:textColor="@color/green_primary"
+                                android:textSize="12sp"
+                                android:visibility="gone" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/bottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/surface"
+        android:elevation="0dp"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="8dp">
+
+            <LinearLayout
+                android:id="@+id/homeTab"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/homeTabIcon"
+                    android:layout_width="48dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/ic_nav_glucose"
+                    android:paddingHorizontal="12dp" android:paddingVertical="4dp" />
+
+                <TextView
+                    android:id="@+id/homeTabLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/manrope_semibold"
+                    android:text="血糖"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:id="@+id/albumTab"
+                android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                android:clickable="true" android:focusable="true" android:gravity="center" android:orientation="vertical">
+                <ImageView android:id="@+id/albumTabIcon" android:layout_width="48dp" android:layout_height="32dp"
+                    android:paddingHorizontal="12dp" android:paddingVertical="4dp" android:src="@drawable/ic_nav_reports" />
+                <TextView android:id="@+id/albumTabLabel" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" android:fontFamily="@font/manrope_semibold" android:text="检查单" android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/inventoryTab"
+                android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                android:clickable="true" android:focusable="true" android:gravity="center" android:orientation="vertical">
+                <ImageView android:id="@+id/inventoryTabIcon" android:layout_width="48dp" android:layout_height="32dp"
+                    android:paddingHorizontal="12dp" android:paddingVertical="4dp" android:src="@drawable/ic_nav_inventory" />
+                <TextView android:id="@+id/inventoryTabLabel" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" android:fontFamily="@font/manrope_semibold" android:text="耗材管家" android:textSize="11sp" />
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:id="@+id/settingsTab"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/settingsTabIcon"
+                    android:layout_width="48dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/ic_nav_settings"
+                    android:paddingHorizontal="12dp" android:paddingVertical="4dp" />
+
+                <TextView
+                    android:id="@+id/settingsTabLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/manrope_semibold"
+                    android:text="设置"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

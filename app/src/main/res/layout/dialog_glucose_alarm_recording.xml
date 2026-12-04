@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_dialog_surface"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/recordingDialogTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/manrope_semibold"
+        android:text="录制低血糖报警声"
+        android:textColor="@color/text_primary"
+        android:textSize="20sp" />
+
+    <TextView
+        android:id="@+id/recordingHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/manrope_medium"
+        android:text="让喜欢的人录一句提醒，最长 15 秒"
+        android:textColor="@color/text_muted_alt"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/recordingStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="26dp"
+        android:fontFamily="@font/manrope_semibold"
+        android:gravity="center"
+        android:text="准备录音"
+        android:textColor="@color/green_ink"
+        android:textSize="15sp" />
+
+    <TextView
+        android:id="@+id/recordingTimer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:fontFamily="@font/dm_mono_medium"
+        android:gravity="center"
+        android:maxLines="1"
+        android:singleLine="true"
+        android:text="00:00"
+        android:textColor="@color/text_primary"
+        android:textSize="26sp" />
+
+    <TextView
+        android:id="@+id/recordingPrimaryButton"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/bg_dialog_button_primary"
+        android:fontFamily="@font/manrope_semibold"
+        android:gravity="center"
+        android:text="开始录音"
+        android:textColor="@android:color/white"
+        android:textSize="15sp" />
+
+    <LinearLayout
+        android:id="@+id/recordingCompletedActions"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/recordingPreviewButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_dialog_button_secondary"
+            android:fontFamily="@font/manrope_semibold"
+            android:gravity="center"
+            android:text="试听"
+            android:textColor="@color/green_ink"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/recordingRerecordButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_dialog_button_secondary"
+            android:fontFamily="@font/manrope_semibold"
+            android:gravity="center"
+            android:text="重新录制"
+            android:textColor="@color/green_ink"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="20dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/recordingCancelButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_dialog_button_secondary"
+            android:fontFamily="@font/manrope_semibold"
+            android:gravity="center"
+            android:text="取消"
+            android:textColor="@color/green_ink"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/recordingUseButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:alpha="0.4"
+            android:background="@drawable/bg_dialog_button_primary"
+            android:enabled="false"
+            android:fontFamily="@font/manrope_semibold"
+            android:gravity="center"
+            android:text="使用这段录音"
+            android:textColor="@android:color/white"
+            android:textSize="15sp" />
+    </LinearLayout>
+</LinearLayout>

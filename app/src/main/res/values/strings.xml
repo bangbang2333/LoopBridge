@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">闭环助手</string>
+    <string name="widget_compact_name">闭环助手 2×2</string>
+    <string name="widget_wide_name">闭环助手 4×2</string>
+    <string name="widget_compact_description">在桌面查看当前血糖、趋势和读取状态</string>
+    <string name="widget_wide_description">在桌面查看当前血糖和最近三小时趋势</string>
+    <string name="widget_trend_description">血糖趋势</string>
+    <string name="widget_chart_description">最近三小时血糖趋势图</string>
+    <string name="notification_recovery_default_reason">血糖读取异常</string>
+    <string name="notification_recovery_default_summary">正在检查血糖读取状态。</string>
+    <string name="notification_recovery_default_steps">请根据提示处理。</string>
+    <string name="notification_recovery_later">稍后处理</string>
+    <string name="notification_recovery_repair">去修复</string>
+    <string name="notification_recovery_auto_close">知道了（%1$d秒后自动关闭）</string>
+</resources>

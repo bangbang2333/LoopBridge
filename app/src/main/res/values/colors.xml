@@ -1,0 +1,148 @@
+<resources>
+    <!-- Page & surface -->
+    <color name="page_bg">#FBFDFC</color>
+    <color name="surface">#FFFFFFFF</color>
+    <color name="surface_translucent">#99FFFFFF</color>
+    <color name="card_border">#E1ECE6</color>
+    <color name="card_border_alt">#E6ECE9</color>
+    <color name="row_divider">#EDF1EF</color>
+    <color name="row_divider_alt">#F0F3F2</color>
+    <color name="nav_divider">#E7EEEB</color>
+    <color name="bottom_navigation_bg">#F6FBF9</color>
+    <color name="bottom_navigation_food_bg">#F3F8F5</color>
+    <color name="home_gradient_end">#F9FFFC</color>
+    <color name="home_card_border">#DCE9E3</color>
+    <color name="home_decor_circle">#8CFFFFFF</color>
+    <color name="home_time_capsule_bg">#B3FFFFFF</color>
+    <color name="dialog_input_bg">#F6FAF8</color>
+    <color name="dialog_input_border">#D8E8E0</color>
+    <color name="dialog_pressed_bg">#E5F3EC</color>
+    <color name="dialog_selected_bg">#E5F5ED</color>
+    <color name="dialog_selected_border">#8FCDB1</color>
+    <color name="dialog_secondary_bg">#F0F6F3</color>
+    <color name="dialog_secondary_pressed_bg">#E7F2ED</color>
+    <color name="dialog_disabled_bg">#B8C7C0</color>
+    <color name="dialog_note_bg">#F3FAF6</color>
+    <color name="report_period_border">#E1E9E5</color>
+    <color name="food_tab_selected_border">#CCE8DC</color>
+    <color name="warning_bg">#FFF5E8</color>
+    <color name="warning_border">#E8A43A</color>
+    <color name="warning_ink">#6F4A21</color>
+    <color name="warning_ink_strong">#8D3F00</color>
+    <color name="warning_ink_alt">#7C4A0C</color>
+    <color name="warning_ink_muted">#6F5432</color>
+    <color name="invitation_icon_bg">#DDF1E8</color>
+    <color name="glucose_low_panel_border">#F4C8CC</color>
+    <color name="correction_badge_bg">#FFF3D6</color>
+    <color name="correction_badge_border">#E8BD68</color>
+    <color name="correction_risk_bg">#FFFFF1F2</color>
+
+    <!-- Text -->
+    <color name="text_primary">#1F2D29</color>
+    <color name="text_secondary">#334155</color>
+    <color name="text_section">#374151</color>
+    <color name="text_muted">#7F928B</color>
+    <color name="text_muted_alt">#94A3B8</color>
+
+    <!-- Primary green -->
+    <color name="green_primary">#318563</color>
+    <color name="green_accent">#4CAC87</color>
+    <color name="green_deep">#167252</color>
+    <color name="green_ink">#237B5D</color>
+    <color name="green_wash">#EEF9F4</color>
+    <color name="green_icon_bg">#E8F6EF</color>
+    <color name="green_icon_bg_alt">#EDF8F3</color>
+    <color name="green_broadcast_bg">#F1F7F4</color>
+    <color name="green_range_pill_bg">#F1F6F3</color>
+    <color name="green_divider">#B7D6C9</color>
+
+    <!-- Glucose report: scoped to the read-only report surface. -->
+    <color name="report_page_bg">#F5F8F6</color>
+    <color name="report_card_border">#DDE8E3</color>
+    <color name="report_metric_bg">#F7FAF8</color>
+    <color name="report_metric_border">#EBF1EE</color>
+    <color name="report_track_bg">#EAF1ED</color>
+    <color name="report_chip_bg">#EAF6F0</color>
+    <color name="report_note_bg">#F0F7F3</color>
+    <color name="report_very_high">#D65340</color>
+    <color name="report_high">#D38B12</color>
+    <color name="report_target">#22986C</color>
+    <color name="report_low">#B79B16</color>
+    <color name="report_very_low">#C63C55</color>
+
+    <!-- Glucose ranges: base / wash / ink -->
+    <color name="glucose_normal_base">#4CAC87</color>
+    <color name="glucose_normal_wash">#EEF9F4</color>
+    <color name="glucose_normal_ink">#167252</color>
+
+    <color name="glucose_low_base">#E66069</color>
+    <color name="glucose_low_wash">#FFF0F1</color>
+    <color name="glucose_low_ink">#9E2934</color>
+
+    <color name="glucose_high_base">#DE9C31</color>
+    <color name="glucose_high_wash">#FFF7E8</color>
+    <color name="glucose_high_ink">#9D650C</color>
+
+    <color name="glucose_critical_base">#A91E4D</color>
+    <color name="glucose_critical_wash">#FBECEF</color>
+    <color name="glucose_critical_ink">#7D1739</color>
+
+    <!-- Chart -->
+    <color name="chart_line">#B8C9C1</color>
+    <color name="chart_grid">#EDF0EF</color>
+    <color name="chart_dash">#83BCA7</color>
+    <color name="chart_axis_label">#94A3A0</color>
+    <color name="chart_target_zone_start">#4CAC87</color>
+    <color name="chart_target_zone_fill">#3D4CAC87</color>
+
+    <!-- Home-screen widgets -->
+    <color name="widget_ink">#0D2740</color>
+    <color name="widget_secondary_ink">#475F75</color>
+    <color name="widget_divider">#C9DED6</color>
+    <color name="widget_status_normal">#13A77F</color>
+    <color name="widget_status_waiting">#B87816</color>
+    <color name="widget_status_problem">#B53A45</color>
+    <color name="widget_gradient_start">#B7E0C9</color>
+    <color name="widget_gradient_center">#D5EEDF</color>
+    <color name="widget_gradient_end">#F2F9F5</color>
+    <color name="widget_background_border">#A5D2B9</color>
+
+    <!-- Switch -->
+    <color name="switch_on">#4CAC87</color>
+    <color name="switch_off">#E2E8F0</color>
+    <color name="switch_thumb">#FFFFFFFF</color>
+
+    <!-- Source -->
+    <color name="source_icon_bg">#F1F5F3</color>
+    <color name="source_icon_fg">#94A3B8</color>
+
+    <color name="ic_bg">#B8DECA</color>
+    <color name="soft_gray">#F3F4F6</color>
+    <color name="profile_surface">#F5F3FF</color>
+    <color name="profile_outline">#EDE9FE</color>
+
+    <!-- Food journal: intentionally scoped so the hidden feature cannot restyle legacy pages. -->
+    <color name="food_page_bg">#F3F8F5</color>
+    <color name="food_chat_bg">#EDEDED</color>
+    <color name="food_chat_input_bar">#F7F7F7</color>
+    <color name="food_chat_user_bubble">#95EC69</color>
+    <color name="food_primary">#00A963</color>
+    <color name="food_primary_dark">#006B3F</color>
+    <color name="food_primary_soft">#E2F7EE</color>
+    <color name="food_primary_faint">#F2FBF7</color>
+    <color name="food_border">#E2EDE8</color>
+    <color name="food_consent_border">#D7EEE4</color>
+    <color name="food_consent_border_strong">#A9D9C5</color>
+    <color name="food_consent_divider">#DCEFE7</color>
+    <color name="food_text_primary">#111A15</color>
+    <color name="food_text_muted">#60837A</color>
+    <color name="food_text_light">#91AAA3</color>
+    <color name="food_protein">#5B4EE8</color>
+    <color name="food_protein_bg">#ECEAFF</color>
+    <color name="food_fat">#D94A4A</color>
+    <color name="food_fat_bg">#FEEAEA</color>
+    <color name="food_carbs">#C77F00</color>
+    <color name="food_carbs_bg">#FEF5E0</color>
+    <color name="food_fiber">#078F88</color>
+    <color name="food_fiber_bg">#E2F8F6</color>
+</resources>

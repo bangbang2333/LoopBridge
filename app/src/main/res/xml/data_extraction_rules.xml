@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup disableIfNoEncryptionCapabilities="true">
+        <!-- Device identity and recovery credentials remain local to this installation. -->
+        <include domain="sharedpref" path="glucose_correction.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="glucose_correction.xml" />
+    </device-transfer>
+</data-extraction-rules>

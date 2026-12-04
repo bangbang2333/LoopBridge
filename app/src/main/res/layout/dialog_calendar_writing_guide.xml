@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_dialog_surface"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/manrope_semibold"
+        android:text="写入日历"
+        android:textColor="@color/text_primary"
+        android:textSize="20sp" />
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="180dp"
+        android:layout_marginTop="12dp"
+        android:contentDescription="手表通过日历显示血糖和趋势的示意图"
+        android:scaleType="fitCenter"
+        android:src="@drawable/calendar_watch_guide" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:lineSpacingExtra="4dp"
+        android:text="开启后，支持日历同步的手表可以通过日历查看最新血糖、趋势和测量时间。日历时段仅用于连续显示到下一次预计数据，不表示期间重新测量，也不设置日历提醒。"
+        android:textColor="@color/text_secondary"
+        android:textSize="14sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:lineSpacingExtra="4dp"
+        android:text="使用方法：打开“写入日历”开关，允许日历权限，系统日历可按你的日历账户设置同步到手表或云端。高低血糖和数据中断仍由闭环助手的专用提醒处理。"
+        android:textColor="@color/text_primary"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/calendarWritingGuideCloseButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/bg_dialog_button_primary"
+        android:gravity="center"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"
+        android:text="知道了"
+        android:textColor="@android:color/white"
+        android:textSize="14sp" />
+</LinearLayout>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 欧姆龙动态与硅基动感使用同一通知形态，复用相同的常驻通知示意。 -->
+    <item android:drawable="@drawable/source_guide_silicon_dynamic" />
+</layer-list>

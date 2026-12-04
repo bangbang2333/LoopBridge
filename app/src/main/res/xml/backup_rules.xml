@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Device identity and recovery credentials must never be copied to another install. -->
+    <include domain="sharedpref" path="glucose_correction.xml" />
+</full-backup-content>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      ColorOS can keep the old AppWidgetHostView when RemoteViews reuses the same layout id.
+      These aliases render the exact same XML while giving consecutive updates distinct ids,
+      which forces the launcher to inflate the submitted view instead of reapplying stale state.
+    -->
+    <item name="widget_glucose_compact_a" type="layout">@layout/widget_glucose_compact</item>
+    <item name="widget_glucose_compact_b" type="layout">@layout/widget_glucose_compact</item>
+    <item name="widget_glucose_wide_a" type="layout">@layout/widget_glucose_wide</item>
+    <item name="widget_glucose_wide_b" type="layout">@layout/widget_glucose_wide</item>
+</resources>

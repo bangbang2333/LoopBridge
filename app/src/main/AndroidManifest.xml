@@ -1,0 +1,205 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- Normal permission for the vendor's exported settings page, not a popup grant. -->
+    <uses-permission android:name="oplus.permission.settings.LAUNCH_FOR_EXPORT" />
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
+    <!-- 本机图片选择与检查单导入。 -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
+    <!--
+        The notification bridge renders RemoteViews with resources owned by these exact apps.
+        Android 11+ package visibility is device-dependent unless integrations are declared.
+        Keep this list aligned with GlucoseSourceStore.supportedSources; do not replace it with
+        QUERY_ALL_PACKAGES.
+    -->
+    <queries>
+        <package android:name="com.sisensing.eco" />
+        <package android:name="com.sisensing.sisensingcgm" />
+        <package android:name="com.sibionics.gstoc" />
+        <package android:name="com.sisensing.omlgs1" />
+        <package android:name="com.ottai.tag" />
+        <package android:name="com.ottai.tag.cofoe" />
+        <package android:name="com.yuwell.cgm" />
+        <package android:name="com.microtech.aidexx" />
+        <package android:name="com.microtechmd.cgms" />
+        <package android:name="com.sino.care" />
+        <package android:name="com.wondfohealth.cgm" />
+        <package android:name="com.microtech.aidexx.bw" />
+        <package android:name="info.nightscout.androidaps" />
+    </queries>
+
+    <application
+        android:name=".ClosedLoopApplication"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ClosedLoop"
+        android:usesCleartextTraffic="false">
+
+        <service
+            android:name=".notification.GlucoseNotificationListenerService"
+            android:exported="true"
+            android:foregroundServiceType="${bridgeForegroundServiceTypes}"
+            android:label="@string/app_name"
+            android:process=":bridge"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <meta-data
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="User-visible status for an authorized continuous notification-processing service." />
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".notification.BridgeKeepAliveService"
+            android:exported="false"
+            android:foregroundServiceType="${bridgeForegroundServiceTypes}"
+            android:process=":bridge">
+            <meta-data
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="User-visible local processing for a user-enabled continuous background service." />
+        </service>
+
+        <receiver
+            android:name=".notification.BridgeRecoveryReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.USER_UNLOCKED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".notification.ListenerRecoveryReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".notification.ListenerRecoveryBridgeReceiver"
+            android:exported="false"
+            android:process=":bridge" />
+
+
+
+
+
+
+        <receiver
+            android:name=".notification.LocalSessionReceiver"
+            android:exported="false"
+            android:process=":bridge" />
+
+        <receiver
+            android:name=".notification.GlucoseSourceChangedReceiver"
+            android:exported="false"
+            android:process=":bridge" />
+
+        <receiver
+            android:name=".notification.PersistentStatusRefreshReceiver"
+            android:exported="false"
+            android:process=":bridge" />
+
+        <receiver
+            android:name=".notification.GlucoseAlertActionReceiver"
+            android:exported="false"
+            android:process=":bridge" />
+
+        <receiver
+            android:name=".widget.CompactGlucoseWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_compact_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.CONFIGURATION_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_glucose_compact_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.WideGlucoseWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_wide_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.CONFIGURATION_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_glucose_wide_info" />
+        </receiver>
+
+        <activity
+            android:name=".widget.GlucoseWidgetConfigurationActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".WidgetGuideActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".GlucoseReportActivity"
+            android:exported="false" />
+        <activity
+            android:name=".CriticalLowAlarmActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true" />
+        <activity
+            android:name=".SystemPermissionActivity"
+            android:exported="false" />
+        <activity
+            android:name=".SourceAppAccessActivity"
+            android:exported="false" />
+        <activity
+            android:name=".HelpCenterActivity"
+            android:exported="false" />
+        <activity android:name=".AboutActivity" android:exported="false" />
+    </application>
+
+</manifest>
